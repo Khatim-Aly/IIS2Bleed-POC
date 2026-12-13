@@ -180,7 +180,7 @@ applications that enable range processing on memory buffers are also affected.
 ## Install
 
 ```bash
-git clone <your-private-repo-url> iis2bleed
+git clonehttps://github.com/Khatim-Aly/IIS2Bleed-POC
 cd iis2bleed
 python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install h2

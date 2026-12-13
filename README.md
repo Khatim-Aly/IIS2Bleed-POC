@@ -253,17 +253,7 @@ plus a marker scan: `<configuration`, `<machineKey`, `validationKey=`, `decrypti
 
 ---
 
-## Validation
 
-Checked 2026-12-12. Every number came off the wire.
-
-| Host | TLS / ALPN | HTTP/2 | Vehicle | 8.3 short name | Verdict |
-|---|---|---|---|---|---|
-| `58.27.215.66:80` | 443 closed | no | `/iisstart.png`, 98,757 B, ranges on | 404 twice | not reachable: h2c only, 1.1 immune |
-| `14.195.180.45:8083` | TLS 1.2, ALPN none | no | `/favicon.ico` 25,214 B, `/logo.png` 13,770 B | not tested | not reachable |
-| `103.178.113.58:82` | 443 closed | no | 302 on `/` | not tested | not reachable |
-| `182.187.140.205:8090` | no TLS on 443/4443/8443/9443/10443 | no | not tested | not tested | not reachable |
-| `14.194.123.215:443` | TLS 1.3, **ALPN h2** | yes | none anonymous — every path 401 | `/WEB~1.CON` → 401 twice | blocked by auth: `WWW-Authenticate: Negotiate, NTLM` |
 
 ### PoC validation (offline + real h2)
 

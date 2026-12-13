@@ -262,8 +262,7 @@ plus a marker scan: `<configuration`, `<machineKey`, `validationKey=`, `decrypti
 | `--selfcheck` | multipart parser, `end == start − 2` wrap, over-read slicing, marker scan | **PASS** |
 | `h2_harness.py` | full client stack over TLS + ALPN h2: real HEADERS/DATA frames, 15,605-byte multipart body, exact 1,024 over-read bytes recovered, markers found | **PASS** |
 | `h2_harness.py /safe` | no false positive on a normal `206` (`bytes 0-1023/8192`) | **PASS** |
-| `14.194.123.215:443` | TLS 1.3 + ALPN `h2` negotiated against live IIS; 401 parsed | **PASS (transport)** |
-| `58.27.215.66` control | the same two-range string is inert over HTTP/1.1 | **PASS (immunity)** |
+
 
 ### Control experiment (bug boundary, live)
 
@@ -280,20 +279,7 @@ Content-Range: bytes 1024-98756/98757
 One range, one part, `end > start`. The unsatisfiable range was dropped and the count was
 read *after* the adjustment. That is the HTTP/1.1 immunity proof.
 
-### Open item
 
-The vulnerable `http.sys` itself is the only unproven link: no reachable lab currently
-combines `h2` with anonymous access to a 4 KB+ static file. `14.194.123.215` is the only
-lab that can deliver the trigger and it dies at Windows auth before the file cache:
-
-- `/web.config` → 404 (request filtering)
-- `/WEB~1.CON` → 401 twice
-- `/iisstart.htm`, `/iisstart.png`, `/favicon.ico` → 401
-
-Provide credentials via `-H` (cookie/bearer) or an anonymous static path, or stand up a
-second HTTPS binding with anonymous access to one static file ≥ 4 KB.
-
----
 
 ## Safety rails and crash paths
 
